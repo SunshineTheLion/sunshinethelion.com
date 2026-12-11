@@ -480,7 +480,7 @@
       <p class="lede">We have a story to tell.</p>
       <p class="sub">An independent game studio. Currently developing THIN, a horror story. Demo coming soon.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#thin">Enter THIN ↓</a>
+        <a class="btn btn-primary" id="enter-thin" href="#thin">Enter THIN ↓</a>
         <a class="btn" href="https://x.com/sunshinethelion" target="_blank" rel="noopener">Follow on X</a>
         <a class="btn" href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener">Follow on Instagram</a>
         <span class="btn btn-disabled" aria-disabled="true">Steam — Wishlist soon</span>
@@ -973,6 +973,65 @@
 </script>
 
 
+
+<script>
+(function () {
+  // Routes to THIN — scroll far enough that the THIN title sits
+  // centred in the viewport, not at its bottom. The stage is
+  // taller than the viewport (140vh desktop / 132vh mobile) with
+  // the title centred inside it, so the plain #thin anchor —
+  // which lands on the top of the stage — leaves the title low
+  // on screen. Scrolling the title element itself into the
+  // centre of the viewport fixes that at any viewport size.
+  // This applies to every route to THIN: the ENTER THIN button,
+  // the nav THIN link, and the hero down link. Each keeps its
+  // href="#thin" as the no-JS fallback.
+  var target = document.getElementById('thin-anim') || document.getElementById('thin-stage');
+  if (!target) return;
+
+  function centreThin(behavior) {
+    target.scrollIntoView({ behavior: behavior, block: 'center', inline: 'nearest' });
+  }
+
+  var links = document.querySelectorAll('a[href="#thin"]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      centreThin(reduce ? 'auto' : 'smooth');
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', '#thin');
+      }
+    });
+  }
+
+  // Direct load / refresh on #thin — the browser's default anchor
+  // jump lands on the top of the tall stage, leaving the title
+  // low. Centre the title instead, instantly (no smooth scroll
+  // on load, so the page opens already centred).
+  function centreOnLoad() {
+    if (window.location.hash === '#thin') {
+      // Temporarily override the page's smooth-scroll CSS so the
+      // correction is instant, not an animated drift from the top
+      // of the stage.
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      centreThin('auto');
+      root.style.scrollBehavior = prev;
+    }
+  }
+  centreOnLoad();
+  if (document.readyState === 'complete') {
+    window.requestAnimationFrame(centreOnLoad);
+  } else {
+    window.addEventListener('load', function () {
+      window.requestAnimationFrame(centreOnLoad);
+    });
+  }
+  window.addEventListener('hashchange', centreOnLoad);
+})();
+</script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d188858887444ce0890953c929f4b316"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
