@@ -68,11 +68,20 @@
   .btn:hover{border-color:var(--yellow);color:var(--yellow)}
   .btn-primary{background:var(--yellow);color:#0a0a09;border-color:var(--yellow)}
   .btn-primary:hover{background:#fff36b;color:#000;border-color:#fff36b}
+  /* Socials are logo-only: square icon buttons in the same frame
+     as the text buttons, X / Instagram / Discord */
+  .btn-icon{width:46px;flex:0 0 46px;padding:0;justify-content:center}
+  .btn-icon svg{width:20px;height:20px;display:block}
+  .btn-icon:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+  .foot-social{display:inline-flex;align-items:center;gap:4px}
+  .foot-social a{width:44px;justify-content:center}
+  .foot-social svg{width:18px;height:18px;display:block}
+  .foot-social a:hover{text-decoration:none}
   .btn-disabled{opacity:.55;cursor:default}
   .btn-disabled:hover{border-color:rgba(233,231,225,.28);color:var(--ink)}
   .studio-hero .down{display:inline-flex;align-items:center;margin-top:24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-decoration:none;position:relative;z-index:1}
   .studio-hero .down:hover{color:var(--yellow)}
-  @media(max-width:640px){ .studio-hero{padding:44px 0 52px} .hero-cta .btn{flex:1 1 auto;justify-content:center} }
+  @media(max-width:640px){ .studio-hero{padding:44px 0 52px} .hero-cta .btn{flex:1 1 auto;justify-content:center} .hero-cta .btn-icon{flex:0 0 46px} }
 
   /* THIN — full-bleed moment */
   .thin{background:#000;overflow:hidden}
@@ -481,8 +490,9 @@
       <p class="sub">An independent game studio. Currently developing THIN, a horror story. Demo coming soon.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" id="enter-thin" href="#thin">Enter THIN ↓</a>
-        <a class="btn" href="https://x.com/sunshinethelion" target="_blank" rel="noopener">Follow on X</a>
-        <a class="btn" href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener">Follow on Instagram</a>
+        <a class="btn btn-icon" href="https://x.com/sunshinethelion" target="_blank" rel="noopener" aria-label="Sunshine The Lion on X" title="X — @sunshinethelion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+        <a class="btn btn-icon" href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener" aria-label="Sunshine The Lion on Instagram" title="Instagram — @sunshinethelion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+        <a class="btn btn-icon" href="https://discord.gg/sdDbMrBJyu" target="_blank" rel="noopener" aria-label="Join the Sunshine The Lion Discord" title="Join the Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></a>
         <span class="btn btn-disabled" aria-disabled="true">Steam — Wishlist soon</span>
       </div>
       <a class="down" href="#thin">@sunshinethelion · THIN in development</a>
@@ -514,8 +524,9 @@
     <div class="thin-lower" id="thin-follow">
       <div class="thin-convert">
         <p>Follow the build. Be there when the demo drops.</p>
-        <a class="btn btn-primary" href="https://x.com/sunshinethelion" target="_blank" rel="noopener">Follow on X</a>
-        <a class="btn" href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener">Follow on Instagram</a>
+        <a class="btn btn-icon" href="https://x.com/sunshinethelion" target="_blank" rel="noopener" aria-label="Sunshine The Lion on X" title="X — @sunshinethelion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+        <a class="btn btn-icon" href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener" aria-label="Sunshine The Lion on Instagram" title="Instagram — @sunshinethelion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a>
+        <a class="btn btn-icon" href="https://discord.gg/sdDbMrBJyu" target="_blank" rel="noopener" aria-label="Join the Sunshine The Lion Discord" title="Join the Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></a>
         <span class="btn btn-disabled" aria-disabled="true">Steam — Wishlist soon</span>
       </div>
     </div>
@@ -606,7 +617,8 @@
   <div class="wrap foot">
     <span>Sunshine The Lion · sunshinethelion.com</span>
     <span>THIN — in development · ELY &amp; HOMETOWN — upcoming</span>
-    <span style="display:inline-flex;gap:18px"><a href="#presskit">Press Kit</a><a href="#privacy">Privacy Policy</a></span>
+<span class="foot-social"><a href="https://x.com/sunshinethelion" target="_blank" rel="noopener" aria-label="Sunshine The Lion on X" title="X — @sunshinethelion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener" aria-label="Sunshine The Lion on Instagram" title="Instagram — @sunshinethelion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg></a><a href="https://discord.gg/sdDbMrBJyu" target="_blank" rel="noopener" aria-label="Join the Sunshine The Lion Discord" title="Join the Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></a></span>
+        <span style="display:inline-flex;gap:18px"><a href="#presskit">Press Kit</a><a href="#privacy">Privacy Policy</a></span>
     <span>© 2026 Sunshine The Lion</span>
   </div>
 </footer>
@@ -729,6 +741,7 @@
     <div class="press-contact">
       <a href="https://x.com/sunshinethelion" target="_blank" rel="noopener"><span><b>X</b><span class="handle">@sunshinethelion</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener"><span><b>Instagram</b><span class="handle">@sunshinethelion</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      <a href="https://discord.gg/sdDbMrBJyu" target="_blank" rel="noopener"><span><b>Discord</b><span class="handle">Join the server</span></span><span class="arrow" aria-hidden="true">→</span></a>
     </div>
 
     <p class="press-note" style="margin-top:28px">Press Kit last updated: December 10, 2026 · Sunshine The Lion · sunshinethelion.com</p>
@@ -759,13 +772,13 @@
     <p>This site does not set cookies. If that ever changes, this policy will be updated to say so.</p>
 
     <h2>Links to other sites</h2>
-    <p>This site links out to X and Instagram, where development updates are posted. Those services have their own privacy policies, and any information you share there is handled by them, not by Sunshine The Lion. This policy only covers sunshinethelion.com.</p>
+    <p>This site links out to X, Instagram and Discord, where development updates are posted and the community gathers. Those services have their own privacy policies, and any information you share there is handled by them, not by Sunshine The Lion. This policy only covers sunshinethelion.com.</p>
 
     <h2>Changes to this policy</h2>
     <p>If the site adds features that handle personal information — a newsletter, a store, or a contact form, for example — this page will be updated first, with the date at the top revised to match.</p>
 
     <h2>Contact</h2>
-    <p>Questions about this policy can be sent to Sunshine The Lion on <a href="https://x.com/sunshinethelion" target="_blank" rel="noopener">X</a> or <a href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener">Instagram</a> — @sunshinethelion on both.</p>
+    <p>Questions about this policy can be sent to Sunshine The Lion on <a href="https://x.com/sunshinethelion" target="_blank" rel="noopener">X</a> or <a href="https://www.instagram.com/sunshinethelion/" target="_blank" rel="noopener">Instagram</a> — @sunshinethelion on both — or in the <a href="https://discord.gg/sdDbMrBJyu" target="_blank" rel="noopener">Discord</a>.</p>
   </div>
 </section>
 
