@@ -82,6 +82,27 @@
   .studio-hero .down{display:inline-flex;align-items:center;margin-top:24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);text-decoration:none;position:relative;z-index:1}
   .studio-hero .down:hover{color:var(--yellow)}
   @media(max-width:640px){ .studio-hero{padding:44px 0 52px} .hero-cta .btn{flex:1 1 auto;justify-content:center} .hero-cta .btn-icon{flex:0 0 46px} }
+  /* Desktop hero scale-up: on mobile the mark already fills most
+     of the width, but the fixed 320px cap left it (and the text
+     under it) looking small on a wide screen. Above the tablet
+     breakpoint the whole hero group grows — the mark most of
+     all, roughly 1.5–1.9× depending on the window — with the
+     type, buttons, and spacing scaled to match. The mark's
+     width is also capped by viewport height (60vh) so the
+     taller group still fits the full-height hero on short
+     desktop windows instead of pushing it past the fold */
+  @media(min-width:821px){
+    .studio-hero{padding:56px 0 64px}
+    .mark-wrap{width:min(600px,46vw,60vh)}
+    .studio-hero h1{font-size:15px;letter-spacing:.38em;margin-top:36px}
+    .studio-hero .lede{font-size:clamp(30px,2.6vw,36px);margin-top:20px}
+    .studio-hero .sub{font-size:17px;margin-top:14px;max-width:38em}
+    .hero-cta{gap:12px;margin-top:32px}
+    .hero-cta .btn{min-height:54px;padding:14px 22px;font-size:13px}
+    .hero-cta .btn-icon{width:54px;flex:0 0 54px;padding:0}
+    .hero-cta .btn-icon svg{width:22px;height:22px}
+    .studio-hero .down{margin-top:30px;font-size:12px}
+  }
 
   /* THIN — full-bleed moment */
   .thin{background:#000;overflow:hidden}
